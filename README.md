@@ -1,4 +1,4 @@
-#   GPK - Git Package
+# GPK - Git Package
 
 一个轻量级的个人包管理系统, 通过多平台的托管索引文件分发软件源码包
 
@@ -11,3 +11,17 @@
 - 一件脚本: 自动打包为执行文件, 自动写入为类似ls的系统命令, 卸载所有的脚本
 
 目前还在开发阶段所以敬请期待吧!!!
+
++ ## 📜 协议
++
++ 使用本软件即表示你同意以下协议：
++ - [用户使用协议](Agreement/USER_AGREEMENT.md)
++ - [开发者协议](Agreement/DEVELOPER_AGREEMENT.md)
++ - [免责声明](Agreement/DISCLAIMER.md)
++
++ ## 联系方式
++
++ 作者: 碧蓝水/bilanshui
++ 邮箱: 3150988850@qq.com
++ 邮箱: bi_lan_shui@outlook.com
++ B站: 碧蓝水来了

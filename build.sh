@@ -15,4 +15,5 @@ echo "开始打包所有源码"
 mkdir -p build  # 创建 build 目录
 g++ \
     src/main.cpp \
+    src/GetHTML.cpp \
     -o "$File"
