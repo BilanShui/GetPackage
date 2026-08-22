@@ -50,10 +50,12 @@ namespace bilan_io {
     }
 
     void io::OpenFile(int height) { 
+        this->pkgd.height = height;
         //安全验证
-        if(this->pkgd.height ==  -1 || this->pkgd.Catalogue == "-1" || this->pkgd.List == "-1")
+        if(this->pkgd.Catalogue == "-1" || this->pkgd.List == "-1")
         {
             std::cout<<"文件数据出现问题无法进行下一步...."<<std::endl;
+            this->pkgd.data_bl = false;
             return;
         }
 
@@ -64,17 +66,20 @@ namespace bilan_io {
         if(!this->file.is_open())
         {
             std::cout<<"无法解析文件"<<std::endl;
+            this->pkgd.data_bl = false;
             return;
         }
 
         std::string line;
         int currentline = 0;
+        bool found = false;
 
         while(std::getline(this->file, line))
         {
             currentline++;
             if(currentline == height)
             {
+                found = true;
                 //判断本行是否有内容
                 if(line.empty() || line.find("//") == 0)
                 {
@@ -115,12 +120,18 @@ namespace bilan_io {
                 break;
             }
         }
+        if (!found) {
+        this->pkgd.data_bl = false;
+        }
     }
+
     void io::OpenFile(int height, Field file) { 
+        this->pkgd.height = height;
         //安全验证
-        if(this->pkgd.height ==  -1 || this->pkgd.Catalogue == "-1" || this->pkgd.List == "-1")
+        if(this->pkgd.Catalogue == "-1" || this->pkgd.List == "-1")
         {
             std::cout<<"文件数据出现问题无法进行下一步...."<<std::endl;
+            this->pkgd.data_bl = false;
             return;
         }
 
@@ -131,17 +142,20 @@ namespace bilan_io {
         if(!this->file.is_open())
         {
             std::cout<<"无法解析文件"<<std::endl;
+            this->pkgd.data_bl = false;
             return;
         }
 
         std::string line;
         int currentline = 0;
+        bool found = false;
 
         while(std::getline(this->file, line))
         {
             currentline++;
             if(currentline == height)
             {
+                found = true;
                 //判断本行是否有内容
                 if(line.empty() || line.find("//") == 0)
                 {
@@ -191,6 +205,9 @@ namespace bilan_io {
                 break;
             }
         }
+        if (!found) {
+        this->pkgd.data_bl = false;
+    }
     }
 
 }
