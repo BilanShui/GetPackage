@@ -5,99 +5,15 @@
 
 namespace bilan_Action{
 
-Action::Action(const double version, std::string configurl, std::string configfile, 
-               std::string Catalogue, std::string List)
-    : IO(Catalogue, List)
+TUI_Action::TUI_Action(std::string c, std::string l)
+:init(c, l) 
 {
-    this->version = version;
-    this->configurl = configurl;
-    this->configfile = configfile;
-    this->catalogue = Catalogue;
-    this->list = List;
+
 }
 
-Action::~Action() {}
+TUI_Action::~TUI_Action() {}
 
-void Action::init()
-{
-    std::ifstream check(this->configfile);
-    if(check.is_open()){
-        check.close();
-        std::string cmd = "rm " + this->configfile;
-        system(cmd.c_str());
-    }
-
-    std::string cmd_configFile = "wget -q -O " + configfile + " " + configurl;
-    if(system(cmd_configFile.c_str()) != 0){
-        std::cerr << "configfile 下载失败" << std::endl;
-        exit(-1);
-    }
-    if(!pkg.loadFromFile(configfile)){
-        std::cerr << "解析 configFlie 失败" << std::endl;
-        exit(-1);
-    }
-
-    std::string cmd_List_1 = "wget -q -O " + this->catalogue + "/" + this->list + " " + this->pkg.getDownloadUrl();
-    system("mkdir -p pkg");
-    if(system(cmd_List_1.c_str()) != 0){
-        std::cerr << "List_1 下载失败" << std::endl;
-        exit(-1);
-    }
-
-    this->pkg.print();
-
-    if(version < this->pkg.getVersion()){
-        std::cerr << "当前版本过小, 请前往https://github.com/BilanShui/GetPackage"<< std::endl;
-        exit(-2);
-    }
-    else if(version == this->pkg.getVersion()){}
-    else if(version > this->pkg.getVersion()){
-        std::cerr << "你的版本大于官方发布" << std::endl;
-    }
-
-    loadPackageList();
-
-    std::cout << "按下任意按键, 回车后进入 >";
-    getchar();
-}
-
-
-void Action::loadPackageList()
-{
-    packageList.clear();
-    
-    int lineNum = 1;
-    while (true) {
-        IO.init(lineNum);
-        bilan_io::PackageData pkg = IO.GetData();
-        
-        if (!pkg.data_bl || pkg.package_name.empty() || pkg.package_name == "name error") {
-            break;
-        }
-        
-        packageList.push_back(pkg);
-        lineNum++;
-    }
-    
-    packageListLoaded = true;
-    std::cout << "已加载 " << packageList.size() << " 个包到内存" << std::endl;
-}
-
-int Action::findPackage(const std::string& name)
-{
-    if (!packageListLoaded) {
-        loadPackageList();
-    }
-    
-    for (size_t i = 0; i < packageList.size(); i++) {
-        if (packageList[i].package_name == name) {
-            return static_cast<int>(i);
-        }
-    }
-    return -1;
-}
-
-bool Action::TUI_Action()
+bool TUI_Action::off_Action()
 {
     char ch = this->tui.show_page();
     

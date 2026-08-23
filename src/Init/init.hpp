@@ -1,0 +1,33 @@
+#pragma once
+#include <string>
+#include <iostream>
+#include "../IOFile/io.hpp"
+#include "../GetHTML.hpp"
+namespace bilan_Action{
+    struct rootdata{
+        double version = -1;
+        std::string configurl;
+        std::string configfile;
+        std::string Catalogue;
+        std::string List;
+    };
+
+    class init{
+        protected:
+        PackageInfo pkg;
+        bilan_io::io IO;
+        rootdata data;
+
+        std::vector<bilan_io::PackageData> packageList;
+        bool packageListLoaded = false;
+
+        public:
+        init();
+        init(std::string catalogue, std::string list);
+        bool init_data(int v, std::string url, std::string file, std::string catalogue, std::string list);
+    
+        bool init_files();
+        bool loadPackageList();
+        int findPackage(const std::string& name);
+    };
+}
