@@ -2,7 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-
+#include "../Logger/Logger.hpp"
 namespace bilan_io{
     enum class Field {
         NAME = 0x01,
@@ -21,6 +21,7 @@ namespace bilan_io{
     };
     class io{
         private:
+            bilan_log::Logger log;
             std::fstream file;
             PackageData pkgd;
         public:

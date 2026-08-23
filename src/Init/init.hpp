@@ -3,6 +3,7 @@
 #include <iostream>
 #include "../IOFile/io.hpp"
 #include "../GetHTML.hpp"
+#include "../Logger/Logger.hpp"
 namespace bilan_Action{
     struct rootdata{
         double version = -1;
@@ -14,6 +15,7 @@ namespace bilan_Action{
 
     class init{
         protected:
+        bilan_log::Logger log;
         PackageInfo pkg;
         bilan_io::io IO;
         rootdata data;

@@ -4,9 +4,13 @@
 
 namespace bilan_io {
 
-    io::io(std::string Catalogue, std::string List) {
+    io::io(std::string Catalogue, std::string List)
+    :log("log.txt")
+    {
         this->pkgd.Catalogue = Catalogue;
         this->pkgd.List = List;
+        log.init();
+        log.log(1, "进入io类, 完成log日志初始化");
     }
     io::~io() {
         file.close();

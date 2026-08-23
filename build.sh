@@ -12,6 +12,7 @@ g++ \
     src/IOFile/io.cpp \
     \
     src/Init/init.cpp \
+    src/Logger/Logger.cpp \
     \
     src/TUI_Action/Action.cpp \
     src/Command_Action/Action.cpp \
