@@ -13,7 +13,7 @@ namespace bilan_Action{
         log.init();
         log.log(3,"init类初始化完成");
     }
-    bool init::init_data(int v, std::string url, std::string file, std::string catalogue, std::string list)
+    bool init::init_data(double v, std::string url, std::string file, std::string catalogue, std::string list)
     {
         this->data.version = v;
         this->data.configurl = url;
@@ -63,15 +63,16 @@ namespace bilan_Action{
         }
 
         pkg.print();
-
-        if(this->data.version < pkg.getVersion()){
-            std::cerr << "当前版本过小, 请前往https://github.com/BilanShui/GetPackage"<< std::endl;
-            log.log(3, "版本过小"); 
-        }
-        else if(this->data.version == pkg.getVersion()){
+        std::cout << "当前版本:" << data.version << std::endl;
+        if(this->data.version == pkg.getVersion()){
             std::cerr << "版本版本正确" << std::endl;
             log.log(3, "版本确认正确");
         }
+        else if(this->data.version < pkg.getVersion()){
+            std::cerr << "当前版本过小, 请前往https://github.com/BilanShui/GetPackage"<< std::endl;
+            log.log(3, "版本过小"); 
+        }
+
         else if(this->data.version > pkg.getVersion()){
            std::cerr << "你的版本大于官方发布" << std::endl;
             log.log(3, "版本大于官方");

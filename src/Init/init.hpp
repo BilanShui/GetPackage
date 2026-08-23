@@ -26,7 +26,7 @@ namespace bilan_Action{
         public:
         init();
         init(std::string catalogue, std::string list);
-        bool init_data(int v, std::string url, std::string file, std::string catalogue, std::string list);
+        bool init_data(double v, std::string url, std::string file, std::string catalogue, std::string list);
     
         bool init_files();
         bool loadPackageList();

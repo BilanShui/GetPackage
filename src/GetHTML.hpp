@@ -103,6 +103,6 @@ public:
 
     void print() const {
         std::cout << announcement << std::endl;
-        std::cout << "当前版本 = " << version << std::endl;
+        std::cout << "最新版本 = " << version << std::endl;
     }
 };

@@ -10,7 +10,7 @@
 #include "Command_Action/Action.hpp"
 
 //当前版本
-const double version = 1.001;
+const double version = 1.1;
 //默认的根地址
 std::string configUrl = "https://share.weiyun.com/DnLElZWG";
 //下载后的文件名字 根的
