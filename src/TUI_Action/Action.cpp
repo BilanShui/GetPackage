@@ -97,7 +97,7 @@ bool TUI_Action::off_Action()
             std::cout << "URL: " << url << std::endl;
             std::cout << std::endl;
             
-            std::string cmd = "wget -q --show-progress -O \"" + downloadPath + "\" \"" + url + "\"";
+            std::string cmd = "wget -4 -q --show-progress -O \"" + downloadPath + "\" \"" + url + "\"";
             int ret = system(cmd.c_str());
             
             if (ret == 0) {

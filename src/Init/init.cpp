@@ -44,7 +44,7 @@ namespace bilan_Action{
             log.log(1, "发现之前的缓存, 清理");
         }
 
-        std::string cmd_configFile = "wget -q -O " + this->data.configfile + " " + this->data.configurl;
+        std::string cmd_configFile = "wget -4 -q -O " + this->data.configfile + " " + this->data.configurl;
         if(system(cmd_configFile.c_str()) != 0){
             log.log(3, "根下载失败, 无法进行后续解析");
             return false;
@@ -54,7 +54,7 @@ namespace bilan_Action{
             return false;
         }
 
-        std::string cmd_List_1 = "wget -q -O " + this->data.Catalogue + "/" + this->data.List + " " + pkg.getDownloadUrl();
+        std::string cmd_List_1 = "wget -4 -q -O " + this->data.Catalogue + "/" + this->data.List + " " + pkg.getDownloadUrl();
         system("mkdir -p pkg");
         if(system(cmd_List_1.c_str()) != 0){
             std::cerr << "List_1 下载失败" << std::endl;
