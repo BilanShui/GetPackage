@@ -7,6 +7,7 @@
 namespace bilan_Action{
     struct rootdata{
         double version = -1;
+        double urlversion = -1;
         std::string configurl;
         std::string configfile;
         std::string Catalogue;
@@ -22,7 +23,6 @@ namespace bilan_Action{
 
         std::vector<bilan_io::PackageData> packageList;
         bool packageListLoaded = false;
-
         public:
         init();
         init(std::string catalogue, std::string list);

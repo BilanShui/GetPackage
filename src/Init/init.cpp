@@ -21,16 +21,15 @@ namespace bilan_Action{
         this->data.Catalogue = catalogue;
         this->data.List = list;
         log.log(2, "init类>init_data函数>>>开始初始化");
+
+        //下载内容
         if(init_files() == false){
             log.log(3, "init类>init_data函数>init_files函数>根解释出现问题");
             return false;
         }
-        else 
-        {
-            loadPackageList();
-            std::cout << "输入任意按键进入>" << std::endl;
-            getchar();
-        }
+        //解释下载的包目录
+        loadPackageList();
+
         return true;
     }
 
@@ -62,19 +61,17 @@ namespace bilan_Action{
             return false;
         }
 
-        pkg.print();
-        std::cout << "当前版本:" << data.version << std::endl;
+        //初始化最新版本
+        data.urlversion = pkg.getVersion();
+        //确认版本正确
         if(this->data.version == pkg.getVersion()){
-            std::cerr << "版本版本正确" << std::endl;
             log.log(3, "版本确认正确");
         }
         else if(this->data.version < pkg.getVersion()){
-            std::cerr << "当前版本过小, 请前往https://github.com/BilanShui/GetPackage"<< std::endl;
             log.log(3, "版本过小"); 
         }
 
         else if(this->data.version > pkg.getVersion()){
-           std::cerr << "你的版本大于官方发布" << std::endl;
             log.log(3, "版本大于官方");
         }
             return true;
@@ -98,7 +95,6 @@ namespace bilan_Action{
         }
     
         packageListLoaded = true;
-        std::cout << "已加载 " << packageList.size() << " 个包到内存" << std::endl;
         return true;
     }
     int init::findPackage(const std::string& name)

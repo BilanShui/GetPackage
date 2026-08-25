@@ -13,13 +13,24 @@ TUI_Action::TUI_Action(std::string c, std::string l)
 
 TUI_Action::~TUI_Action() {}
 
+void TUI_Action::print()
+{
+    //显示内容
+    //公告, 版本
+    std::cout << "公告:" << pkg.getAnnouncement() << std::endl;
+    std::cout << "当前版本:" << data.version << std::endl;
+    std::cout << "最新版本" << pkg.getVersion() << std::endl;
+}
+
 bool TUI_Action::off_Action()
 {
+    system("clear");
+    print();
+    getchar();
     char ch = this->tui.show_page();
     
     switch(ch){
         case 'f': {
-            system("clear");
             std::cout << "=== 查看包列表 ===" << std::endl;
             std::cout << "输入关键词搜索 (直接回车显示全部, -开头显示全部): ";
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -63,7 +74,6 @@ bool TUI_Action::off_Action()
             break;
         }
         case 'd': {
-            system("clear");
             std::cout << "=== 下载包 ===" << std::endl;
             std::cout << "请输入要下载的包名: ";
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -111,7 +121,6 @@ bool TUI_Action::off_Action()
             break;
         }
         case 'h': {
-            system("clear");
             std::cout << "  首先, 感谢你有耐心查看这个帮助" << std::endl;
             std::cout << "  1.你可以在知道有什么包的时候, 直接使用输入d然后输入你需要的包名字,下载就可以了" << std::endl;
             std::cout << "  2.如果你不知道, 也可以先通过输入f 查看都有什么包" << std::endl;

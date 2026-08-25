@@ -18,6 +18,7 @@ public:
     TUI_Action(std::string c, std::string l);
     ~TUI_Action();
 
+    void print();
     bool off_Action();
 };
 }
